@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استراتيجية السوشيال ميديا — دار منيفة | صائب saeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #121212;
+            --bg-secondary: #1A1A1A;
+            --bg-card: #222222;
+            --accent-gold: #C5A880;
+            --accent-soft: #8C6D53;
+            --text-primary: #F7F4EF;
+            --text-secondary: #B0B0B0;
+            --border-color: #333333;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Readex Pro', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Header Branded as SAEB */
+        aside {
+            width: var(--sidebar-width);
+            background-color: var(--bg-secondary);
+            border-left: 1px solid var(--border-color);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand-header {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .saeb-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            text-transform: uppercase;
+        }
+
+        .saeb-sub {
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            margin-top: 0.2rem;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            margin-top: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-bottom: 0.8rem;
+        }
+
+        .nav-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--text-primary);
+            background-color: rgba(197, 168, 128, 0.1);
+            border-right: 3px solid var(--accent-gold);
+        }
+
+        .sidebar-footer {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+
+        /* Main Content Area */
+        main {
+            margin-right: var(--sidebar-width);
+            flex: 1;
+            padding: 3rem 4rem;
+            max-width: 1400px;
+        }
+
+        header.doc-header {
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+        }
+
+        .doc-category {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        h1.doc-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .doc-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Content Sections */
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2.section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        h2.section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--border-color);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .card-body {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        th, td {
+            padding: 1rem 1.2rem;
+            text-align: right;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: rgba(197, 168, 128, 0.15);
+            color: var(--accent-gold);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Custom Badges & Lists */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-prohibited {
+            background-color: rgba(235, 87, 87, 0.15);
+            color: #EB5757;
+            border: 1px solid rgba(235, 87, 87, 0.3);
+        }
+
+        .badge-approved {
+            background-color: rgba(39, 174, 96, 0.15);
+            color: #27AE60;
+            border: 1px solid rgba(39, 174, 96, 0.3);
+        }
+
+        ul.custom-list {
+            list-style: none;
+        }
+
+        ul.custom-list li {
+            position: relative;
+            padding-right: 1.5rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        ul.custom-list li::before {
+            content: "—";
+            position: absolute;
+            right: 0;
+            color: var(--accent-gold);
+        }
+
+        blockquote {
+            background-color: rgba(197, 168, 128, 0.05);
+            border-right: 3px solid var(--accent-gold);
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+            font-style: italic;
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            aside {
+                width: 220px;
+            }
+            main {
+                margin-right: 220px;
+                padding: 2rem;
+            }
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            main {
+                margin-right: 0;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar / Saeb Identity Header -->
+    <aside>
+        <div>
+            <div class="brand-header">
+                <div class="saeb-logo">صائب | saeb</div>
+                <div class="saeb-sub">Create With Purpose</div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#positioning" class="active">جوهر العلامة والتموضع</a></li>
+                <li><a href="#pillars">الركائز والاستراتيجية</a></li>
+                <li><a href="#collection">المجموعة الأولى (الفصل الأول)</a></li>
+                <li><a href="#tribes">القبائل المستهدفة</a></li>
+                <li><a href="#platforms">توزيع المنصات والمحتوى</a></li>
+                <li><a href="#seeding">هندسة الانتشار الفاخر</a></li>
+                <li><a href="#kpis">مؤشرات الأداء (KPIs)</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-footer">
+            2026 SAEB. All trademarks, logos, and brand assets are the property of GOAT Café. All Rights Reserved.
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Document Header -->
+        <header class="doc-header">
+            <div class="doc-category">استراتيجية التسويق الرقمي والسوشيال ميديا</div>
+            <h1 class="doc-title">دار منيفة للعطور — Muneefa</h1>
+            <p class="doc-subtitle">الواقع العربي.. بصياغة شمية معاصرة | إعداد وتطوير: شركة صائب (Saeb)</p>
+        </header>
+
+        <!-- Section 1: Positioning & Brand Core -->
+        <section id="positioning">
+            <h2 class="section-title">1. جوهر العلامة والتموضع الاستراتيجي</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                دار منيفة ليست مجرد متجر أو زجاجة عطر فاخرة، بل هي دار عطرية سعودية مستقلة تُعيد ترجمة ذاكرة المكان والروح العربية إلى تراكيب شمية معاصرة تحمل توقيع العطّارة <strong>منيفة سليمان</strong>.
+            </p>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">القوة التنافسية الحقيقية</div>
+                    <div class="card-body">
+                        لا تكمن القوة في كلمة Luxury أو في الشكل المادي للزجاجة، بل في وجود الصانعة نفسها، أصالة الفكرة، نبل المادة الخام، والارتباط الوجداني العميق بالمشاهد التي يألفها العميل السعودي والخليجي.
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">رؤية السوق وسلوك المستهلك</div>
+                    <div class="card-body">
+                        تشهد قطاعات التجميل الفاخر (Prestige Beauty) نمواً متصاعداً بالخليج. العميل الفاخر لم يعد يكتفي بالأسماء اللامعة التجاريّة، بل يتجه نحو الفخامة الهادئة، الأصالة، والقصة الصادقة الموقّعة بحرفية.
+                    </div>
+                </div>
+            </div>
+
+            <blockquote>
+                "بيع القصة لا المنتج فقط: الخطاب التسويقي لـ منيفة لا يعتمد على الميزات المادية بل على استحضار ذاكرة المكان واللحظات التي تلمس قلب القارئ."
+            </blockquote>
+        </section>
+
+        <!-- Section 2: Strategic Pillars & Lexicon -->
+        <section id="pillars">
+            <h2 class="section-title">2. الركائز الاستراتيجية والقاموس اللغوي</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>الركيزة</th>
+                        <th>التوجّه والتطبيق العملي</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>هوية الدار</strong></td>
+                        <td>دار عطرية سعودية مستقلة (لسنا متجراً يبيع العطور بل دار ابتكار تصنع كل عطر كعمل فني).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>جوهر العلامة</strong></td>
+                        <td>الذاكرة كمادة خام (تحويل التفاصيل والمشاهد العربية المألوفة إلى مادة حية تُصاغ منها التراكيب).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>وعد العلامة</strong></td>
+                        <td>تجربة شمية معاصرة تُعيد ترجمة الذكريات المعروفة إلى إحساس غير مألوف يدهش الحواس.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>مصدر المصداقية</strong></td>
+                        <td>توقيع العطّارة منيفة سليمان + التسجيل العالمي على منصة Fragrantica + نوتات الأرض الجريئة (نخالة، صوف، قش، مشروم).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الرسالة الجوهرية</strong></td>
+                        <td>«الواقع العربي.. بصياغة شمية معاصرة»</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="color: var(--text-primary); margin: 2rem 0 1rem 0; font-size: 1.1rem;">قاموس منيفة اللغوي (نبرة الخطاب)</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <span class="badge badge-approved">نقول (التعبير المعتمد)</span>
+                    <ul class="custom-list">
+                        <li>«صاغته منيفة سليمان لتلتقط برودة الملح قبل دفء القهوة»</li>
+                        <li>«لا يكشف تركيبته دفعة واحدة»</li>
+                        <li>«يتغير على الجلد من هواء بارد إلى عمق ترابي»</li>
+                        <li>«اكتشفه على جلدك»</li>
+                        <li>«فصل محدود الإنتاج»</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <span class="badge badge-prohibited">لا نقول (المفردات المحظورة)</span>
+                    <ul class="custom-list">
+                        <li>«عطر فاخر بمكونات فخمة / الملكي / الخيالي»</li>
+                        <li>«ثبات خرافي وفوحان لا مثيل له»</li>
+                        <li>«رائحة جذابة تخطف الأنظار»</li>
+                        <li>«لا تفوّت الفرصة واطلب الآن / سارع الشراء»</li>
+                        <li>«مناسب لكل الأذواق»</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Collection Chapter One -->
+        <section id="collection">
+            <h2 class="section-title">3. المجموعة الأولى: الفصل الأول (حالات الأثر)</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-gold);">Dark Moss</div>
+                    <div class="badge" style="background: rgba(197, 168, 128, 0.2); color: var(--accent-gold);">الرمز: سيادة النفس</div>
+                    <p class="card-body" style="margin-top: 0.5rem;">
+                        <strong>العالم البصري:</strong> حجر أسود رطب، ضباب، ملح، خزف، قهوة داكنة، كاكاو خام.<br>
+                        <strong>الجملة المفتاحية:</strong> «هناك عزلة لا تعني الوحدة؛ بل الاكتفاء.»<br>
+                        <strong>التوجيه:</strong> لا يُباع كعطر شتوي، بل كحالة عزلة غنية وساحل بارد يتبعه دفء متدرج.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-gold);">Morning Rain</div>
+                    <div class="badge" style="background: rgba(197, 168, 128, 0.2); color: var(--accent-gold);">الرمز: ذاكرة المكان</div>
+                    <p class="card-body" style="margin-top: 0.5rem;">
+                        <strong>العالم البصري:</strong> تراب جاف، أول قطرة، ضوء الفجر، رمادي معدني، أخضر مطفأ.<br>
+                        <strong>الجملة المفتاحية:</strong> «المطر لا يغيّر رائحة الأرض فقط؛ بل يعيدها إلى الذاكرة.»<br>
+                        <strong>التوجيه:</strong> أصل ثقافي يسجل لحظة الصحراء بعد المطر بنوتات النخالة والمشروم والتراب الرطب.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-gold);">Saddle</div>
+                    <div class="badge" style="background: rgba(197, 168, 128, 0.2); color: var(--accent-gold);">الرمز: السلطة الهادئة</div>
+                    <p class="card-body" style="margin-top: 0.5rem;">
+                        <strong>العالم البصري:</strong> جلد معتّق، صوف طبيعي، خشب بلوط، إبزيم، ظل مجلس معاصر.<br>
+                        <strong>الجملة المفتاحية:</strong> «بعض الحضور لا يدخل المكان؛ يترك فيه أثراً.»<br>
+                        <strong>التوجيه:</strong> تراث بصياغة معاصرة، مناسب للمجالس واللقاءات الرسمية بدون خطابات الفخامة التقليدية.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Target Audiences -->
+        <section id="tribes">
+            <h2 class="section-title">4. الاستهداف: ثلاث قبائل بدلاً من Class A</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>القبيلة</th>
+                        <th>ما الذي يجذبها؟</th>
+                        <th>المحتوى المؤثر</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>المقتني العطري</strong></td>
+                        <td>الأصالة، التطور على الجلد، وعي الأنف العطرية بالحرفة.</td>
+                        <td>استعراض المواد الخام، المقارنة بين الدقيقة الأولى وتطور النوتات بعد ساعتين.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>صاحب الذائقة الثقافية</strong></td>
+                        <td>الفن، العمارة، التصوير، القهوة، والامتداد الثقافي للذاكرة.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>صاحب الحضور والهدية</strong></td>
+                        <td>الخصوصية، التغليف الرفيع، خدمة الاستشارة الخاصة، ورقي تجربة الـUnboxing.</td>
+                        <td>التجارب الخاصة، الرسائل المخصصة، والخطاب المباشر القائم على التقدير.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Section 5: Platform Strategy -->
+        <section id="platforms">
+            <h2 class="section-title">5. التوزيع الاستراتيجي للمنصات والمحتوى</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">Instagram — المعرض والأرشيف</div>
+                    <p class="card-body">
+                        نظام بصري مرن دوري (المشهد ← المادة ← التوقيع).<br>
+                        <strong>المزيج الشهري:</strong> 4 Reels حسية، 3 Carousels تعليمية، 2 مذكرات الصانعة، 2 شهادات مقتنين (Field Notes)، وصورة Hero واحدة للبيع المباشر.<br>
+                        <em>المعادلة: 85-90% بناء قيمة وسلطة، 10-15% طلب إجراء بيعي.</em>
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-title">TikTok — الاكتشاف والفضول الحسّي</div>
+                    <p class="card-body">
+                        اعتماد قاعدة: 70% تصوير قريب وعفوي + 30% سينمائي حسي.<br>
+                        <strong>العنصر الأساسي:</strong> الصوت الطبيعي (ASMR) للمواد (المطر، الخزف، القهوة، الرشة) مع Hook بصري في أول ثانية ونصف.<br>
+                        اعتماد كلمات SEO نصية بدلاً من الهاشتاقات العشوائية.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-title">Snapchat — المجلس الخاص واليوميات</div>
+                    <p class="card-body">
+                        بناء علاقة حميمية من داخل الدار (طاولة العمل، تجربة المواد، اختيار عطر اليوم).<br>
+                        تأسيس <strong>الدائرة الأولى (Private Story)</strong> للمقتنين والعملاء المميزين للوصول المبكر والإصدارات المحدودة.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-title">الموقع الإلكتروني — إغلاق الثقة والبيع</div>
+                    <p class="card-body">
+                        تجربة متكاملة تعكس الفخامة الهادئة وتسهل عملية الشراء واكتشاف العينات دون الاكتفاء بالتنسيق التقليدي لعرض المنتجات.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Seeding Strategy -->
+        <section id="seeding">
+            <h2 class="section-title">6. هندسة الانتشار الفاخر (Prestige Diffusion)</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                الابتعاد عن الوصول المليوني العشوائي والتركيز على الانتشار النخبوي الموثوق عبر برنامج إهداء يضم <strong>18 شخصاً فقط</strong> في البداية (6 شخصيات لكل عطر):
+            </p>
+            <ul class="custom-list">
+                <li><strong>Morning Rain:</strong> مصورو الصحراء والطبيعة، الخزّافون، المعماريون، والكتّاب الثقافيون.</li>
+                <li><strong>Dark Moss:</strong> مؤسسو القهوة المختصة، الطهاة، المصممون، والفنانون.</li>
+                <li><strong>Saddle:</strong> شخصيات الفروسية، صناع الجلد، مصممو المجالس، وجامعو القطع.</li>
+            </ul>
+            <blockquote>
+                "الرسالة المرفقة: اخترنا لك Morning Rain لأنك تلتقط لحظة المكان قبل صورته. هذه هدية للتجربة بلا التزام بالنشر.. وإن تركت فيك أثراً يسعد منيفة أن تعرف كيف بدأ وكيف انتهى على جلدك."
+            </blockquote>
+        </section>
+
+        <!-- Section 7: KPIs -->
+        <section id="kpis">
+            <h2 class="section-title">7. مؤشرات الأداء والقياس (KPIs)</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-title">مؤشرات العمق والنية</div>
+                    <div class="card-body">
+                        — Non-follower Reach<br>
+                        — الحفظ والمشاركة لكل 1000 مشاهدة<br>
+                        — الرسائل التي تحمل نية استفسار حقيقية
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">مؤشرات التحويل والولاء</div>
+                    <div class="card-body">
+                        — معدل تحول العينات لزجاجات (Sample-to-Bottle)<br>
+                        — الشهادات الحسية المفصلة<br>
+                        — Muneefa Search Volume
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">مبيعات المنصات</div>
+                    <div class="card-body">
+                        — تتبع الزيارات والمبيعات بدقة المنسوبة لكل منصة عبر روابط UTM الرسمية.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
